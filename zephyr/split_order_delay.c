@@ -48,7 +48,14 @@ static bool pop(struct held *out, int64_t now, bool force) {
     return popped;
 }
 
+#if defined(CONFIG_SAA_SPLIT_ORDER_LOG)
+#define TRACE(fmt, ...) LOG_INF(fmt, ##__VA_ARGS__)
+#else
+#define TRACE(...)
+#endif
+
 static void deliver(struct held *item, int64_t now) {
+    TRACE("out L p%u %s t=%lld", item->event.data.position, item->event.data.state ? "dn" : "up", now);
     /* Keep event timestamps monotonic in processing order for hold-tap timing. */
     item->event.data.timestamp = now;
     ZMK_EVENT_RAISE_AFTER(item->event, saa_split_order);
@@ -75,10 +82,15 @@ static void release_due(struct k_work *work) {
 
 static int hold_local(const zmk_event_t *eh) {
     const struct zmk_position_state_changed *ev = as_zmk_position_state_changed(eh);
-    if (!ev || ev->source != ZMK_POSITION_STATE_CHANGE_SOURCE_LOCAL) {
+    if (!ev) {
         return ZMK_EV_EVENT_BUBBLE;
     }
     int64_t now = k_uptime_get();
+    if (ev->source != ZMK_POSITION_STATE_CHANGE_SOURCE_LOCAL) {
+        TRACE("in  P%u p%u %s t=%lld", ev->source, ev->position, ev->state ? "dn" : "up", now);
+        return ZMK_EV_EVENT_BUBBLE;
+    }
+    TRACE("in  L p%u %s t=%lld", ev->position, ev->state ? "dn" : "up", now);
     struct held item;
     /* Never drop a key edge: if the queue is full, deliver the oldest early. */
     while (count >= DEPTH && pop(&item, now, true)) {
