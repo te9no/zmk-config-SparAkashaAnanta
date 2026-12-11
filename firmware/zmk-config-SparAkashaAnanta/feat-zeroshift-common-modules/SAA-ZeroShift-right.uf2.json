@@ -1,10 +1,10 @@
 {
   "artifact": {
     "name": "SAA-ZeroShift-right.uf2",
-    "sha256": "6f1a75421fb11ac57211121bf65d27be6c3e0fcb7e1a3f8c1e4da2d81fe5f758"
+    "sha256": "2d7a047b4645e13199385abe72295d536c6b346fa6d3b7370ee4bf29b26805b3"
   },
   "generated": {
-    ".config": "27aa5d4516bfab394fe35f9190870529ead25cc93681af3eee2b1373132b4acb",
+    ".config": "4b7cd1ea032361360969135a34beecc0facb9ef5fee41b548eeb681a763d22ae",
     "zephyr.dts": "de5b70a002a79dd6db7202414d63e7356896677abb3eabc381010fdd98190758"
   },
   "inputs": {
@@ -515,7 +515,7 @@
       }
     },
     "source": {
-      "commit": "e64991705d1ac3ebd1412edfbb24f2c5b883a0fb",
+      "commit": "d0bb1e09f55e67e04a9d08826d7385a8d14a64ee",
       "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "dirty": false,
       "untracked": {}
@@ -527,12 +527,12 @@
       "untracked": {}
     }
   },
-  "run_id": "46227458473",
+  "run_id": "48726247582",
   "schema": 1,
   "target": {
     "artifact-name": "SAA-ZeroShift-right",
     "board": "xiao_ble//zmk",
     "shield": "SAA_R_Base SAA_R_ZS rgbled_adapter nice_oled",
-    "snippet": "saa-zs battery-voltage-divider-oversampling zmk-usb-logging studio-rpc-usb-uart"
+    "snippet": "saa-zs battery-voltage-divider-oversampling zmk-usb-logging studio-rpc-usb-uart scan-guard"
   }
 }
