@@ -6,7 +6,7 @@
 #include "SAA.dtsi"
 #include <behaviors/runtime_macro.dtsi>
 
-/* Keep only the logging/boot-trigger and Studio CDC interfaces. */
+/* Keep only the boot-trigger and Studio CDC interfaces. */
 &board_cdc_acm_uart {
     status = "disabled";
 };
