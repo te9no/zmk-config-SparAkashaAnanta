@@ -1,11 +1,11 @@
 {
   "artifact": {
     "name": "SAA-ZeroShift-right.uf2",
-    "sha256": "2d7a047b4645e13199385abe72295d536c6b346fa6d3b7370ee4bf29b26805b3"
+    "sha256": "6dffb86e5a97e8922003b6b97078a9843b61e5962f25cb04e5c83478cbb86b02"
   },
   "generated": {
-    ".config": "4b7cd1ea032361360969135a34beecc0facb9ef5fee41b548eeb681a763d22ae",
-    "zephyr.dts": "de5b70a002a79dd6db7202414d63e7356896677abb3eabc381010fdd98190758"
+    ".config": "6d2f7c34918d3a5526ff69985c3ea080e8178f1ebbaa3eea48952d667fafb6ac",
+    "zephyr.dts": "50c48875196b5711900571813e5fea0636945e895efb0d44c4517c0cfe2fd54c"
   },
   "inputs": {
     "dependencies": {
@@ -515,7 +515,7 @@
       }
     },
     "source": {
-      "commit": "d0bb1e09f55e67e04a9d08826d7385a8d14a64ee",
+      "commit": "490a5f86769e711994bef90ee77ec42dff976f26",
       "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "dirty": false,
       "untracked": {}
@@ -527,12 +527,12 @@
       "untracked": {}
     }
   },
-  "run_id": "48726247582",
+  "run_id": "48728672196",
   "schema": 1,
   "target": {
     "artifact-name": "SAA-ZeroShift-right",
     "board": "xiao_ble//zmk",
     "shield": "SAA_R_Base SAA_R_ZS rgbled_adapter nice_oled",
-    "snippet": "saa-zs battery-voltage-divider-oversampling zmk-usb-logging studio-rpc-usb-uart scan-guard"
+    "snippet": "saa-zs battery-voltage-divider-oversampling cdc-touch studio-rpc-usb-uart scan-guard"
   }
 }
